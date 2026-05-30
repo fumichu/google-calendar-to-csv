@@ -125,7 +125,7 @@ def events_to_csv(events, output_path: str):
         "場所",
         "説明",
         "ステータス",
-        "カレンダーID",
+        "主催者",
     ]
 
     with open(output_path, "w", newline="", encoding="utf-8-sig") as f:
@@ -150,7 +150,7 @@ def events_to_csv(events, output_path: str):
                     "場所": event.get("location", ""),
                     "説明": event.get("description", "").replace("\n", " "),
                     "ステータス": event.get("status", ""),
-                    "カレンダーID": event.get("organizer", {}).get("email", ""),
+                    "主催者": event.get("organizer", {}).get("email", ""),
                 }
             )
 
@@ -160,6 +160,10 @@ def main():
     now = datetime.now()
     year = int(sys.argv[1]) if len(sys.argv) > 1 else now.year
     month = int(sys.argv[2]) if len(sys.argv) > 2 else now.month
+
+    if not 1 <= month <= 12:
+        print(f"エラー: 月は1〜12の範囲で指定してください (指定値: {month})")
+        sys.exit(1)
 
     print(f"認証中...")
     creds = get_credentials()
